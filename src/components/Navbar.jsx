@@ -1,19 +1,39 @@
-import { useEffect, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 
 function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
+  const navRef = useRef(null);
+  const [reachedHeroText, setReachedHeroText] = useState(false);
+  const hasWhiteBackground = isOpen || reachedHeroText;
 
-  useEffect(() => {
-    const onScroll = () => {
-      setIsScrolled(window.scrollY + window.innerHeight >= 1100);
+  useLayoutEffect(() => {
+    const nav = navRef.current;
+    const heroText = document.querySelector(".hero-text");
+    if (!heroText) return;
+
+    const updateBackground = () => {
+      setReachedHeroText(
+        nav.getBoundingClientRect().bottom >= heroText.getBoundingClientRect().top
+      );
     };
 
-    onScroll();
-    window.addEventListener("scroll", onScroll);
+    updateBackground();
+    const observer = new ResizeObserver(updateBackground);
+    observer.observe(nav);
+    observer.observe(heroText);
+    window.addEventListener("scroll", updateBackground);
+    const desktop = window.matchMedia("(min-width: 992px)");
+    const closeMenu = () => setIsOpen(false);
+    desktop.addEventListener("change", closeMenu);
+    window.addEventListener("resize", updateBackground);
 
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    return () => {
+      observer.disconnect();
+      desktop.removeEventListener("change", closeMenu);
+      window.removeEventListener("scroll", updateBackground);
+      window.removeEventListener("resize", updateBackground);
+    };
+  }, [isOpen]);
 
   const links = [
     ["Home", "home-scroll"],
@@ -30,8 +50,9 @@ function Navbar() {
 
   return (
     <nav
+      ref={navRef}
       className={`fixed-top navbar navbar-expand-lg ${
-        isScrolled ? "navbar-light fadeNavIn" : "navbar-dark fadeNavOut"
+        hasWhiteBackground ? "navbar-light fadeNavIn" : "navbar-dark fadeNavOut"
       }`}
       id="nav1"
     >
@@ -55,7 +76,7 @@ function Navbar() {
               <li className="nav-item active" key={id}>
                 <button
                   className={`nav-link ${
-                    isScrolled ? "under-black" : "under-white"
+                    hasWhiteBackground ? "under-black" : "under-white"
                   }`}
                   onClick={() => goTo(id)}
                 >
@@ -65,7 +86,7 @@ function Navbar() {
             ))}
             <li className="nav-item active">
               <a
-                className={`nav-link under-${isScrolled ? "black" : "white"}`}
+                className={`nav-link under-${hasWhiteBackground ? "black" : "white"}`}
                 href="/resume/Stephan_Motha_Resume%20copy.pdf"
                 target="_blank"
                 rel="noreferrer"

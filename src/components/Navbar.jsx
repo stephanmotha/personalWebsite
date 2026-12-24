@@ -87,7 +87,7 @@ function Navbar() {
             <li className="nav-item active">
               <a
                 className={`nav-link under-${hasWhiteBackground ? "black" : "white"}`}
-                href="/resume/Stephan_Motha_Resume%20copy.pdf"
+                href="/resume/Stephan_Motha_Resume.pdf"
                 target="_blank"
                 rel="noreferrer"
               >

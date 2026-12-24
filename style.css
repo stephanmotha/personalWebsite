@@ -191,7 +191,7 @@ h4 {
 
 .hero .name {
   margin: 0;
-  font-size: clamp(2.8rem, 5vw, 5.2rem);
+  font-size: clamp(2.4rem, 4.25vw, 4.4rem);
   line-height: 0.95;
   animation: heroFadeUp 700ms 120ms ease-out both;
 }
@@ -280,7 +280,7 @@ h4 {
   }
 
   .hero .name {
-    font-size: clamp(2.6rem, 12vw, 4rem);
+    font-size: clamp(2.2rem, 10.2vw, 3.4rem);
   }
 
   .hero-actions {

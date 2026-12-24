@@ -55,6 +55,12 @@ h4 {
   display: inline-block;
 }
 
+.nav-link:focus:not(:focus-visible),
+.navbar-toggler:focus:not(:focus-visible) {
+  outline: none;
+  box-shadow: none;
+}
+
 .nav-link.btn,
 .nav-link {
   border: 0;

@@ -10,7 +10,9 @@ function ExperienceCard({ experience }) {
         <div className="experience-card-header">
           <div>
             <h3>{experience.title}</h3>
-            <p className="experience-company">{experience.company}</p>
+            <p className="experience-company">
+              {experience.company} · {experience.location}
+            </p>
           </div>
           <p className="experience-date">{experience.dates}</p>
         </div>

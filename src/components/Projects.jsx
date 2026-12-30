@@ -26,7 +26,8 @@ function Projects({ projects }) {
                   {project.text}
                   <br />
                   <a
-                    href="https://github.com/stephanmotha"
+                    href={project.repository ?? "https://github.com/stephanmotha"}
+                    aria-label={project.repository ? project.title + " on GitHub" : "GitHub profile"}
                     target="_blank"
                     rel="noreferrer"
                   >

@@ -15,6 +15,24 @@ sessions, enabling secure access to Salesforce data.</>] },
 ];
 
 export const projects = [
+  {
+    title: "PyLens",
+    image: "/pics/pylens2.png",
+    text: (
+      <>
+        Contributed to an open-source{" "}
+        <a
+          href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7439241"
+          target="_blank"
+          rel="noreferrer"
+        >
+          neural network simulator
+        </a>, using NumPy to optimize feedforward and
+        backpropagation algorithms through vectorized matrix computations, reducing source code size by 4.5x.
+      </>
+    ),
+    repository: "https://github.com/blairarmstrong/PyLensPublic",
+  },
   { title: "Instagram Stats Bot", image: "/pics/ig.jpg", text: "Used Python, Selenium, and browser automation to gather profile statistics and notify users." },
   { title: "Beats Web Scraper", image: "/pics/beats2.jpg", text: "Extracted Beats headphone prices with Python and Beautiful Soup, saving prices to CSV and emailing notifications when prices dropped." },
   // { title: "Personal Website", image: "/pics/website.jpg", text: "A responsive and interactive personal website built with HTML, CSS, Bootstrap, and jQuery.", height: "470px" },

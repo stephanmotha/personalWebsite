@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 160">
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1">
+      <stop stop-color="#10223e"/>
+      <stop offset="1" stop-color="#10557a"/>
+    </linearGradient>
+    <path id="fan" d="M45 80L135 23 M45 80L135 61 M45 80L135 99 M45 80L135 137"/>
+    <circle id="node" r="7" stroke="#fff" stroke-width="1.5"/>
+  </defs>
+  <rect width="270" height="160" fill="url(#bg)"/>
+  <g stroke="#87ccff" opacity=".65">
+    <path d="M45 40L135 23 M45 40L135 61 M45 40L135 99 M45 40L135 137"/>
+    <use href="#fan"/>
+    <path d="M45 120L135 23 M45 120L135 61 M45 120L135 99 M45 120L135 137"/>
+  </g>
+  <path stroke="#90dafa" opacity=".65" d="M225 60L135 23 M225 60L135 61 M225 60L135 99 M225 60L135 137 M225 100L135 23 M225 100L135 61 M225 100L135 99 M225 100L135 137"/>
+  <g fill="#3398e0">
+    <use href="#node" x="45" y="40"/>
+    <use href="#node" x="45" y="80"/>
+    <use href="#node" x="45" y="120"/>
+  </g>
+  <g fill="#55dace">
+    <use href="#node" x="135" y="23"/>
+    <use href="#node" x="135" y="61"/>
+    <use href="#node" x="135" y="99"/>
+    <use href="#node" x="135" y="137"/>
+  </g>
+  <g fill="#ffc465">
+    <use href="#node" x="225" y="60"/>
+    <use href="#node" x="225" y="100"/>
+  </g>
+</svg>
